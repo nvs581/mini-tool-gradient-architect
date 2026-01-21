@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradient Architect | Custom CSS Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h2>Mini-Tool: Gradient Architect</h2>
+    <div id="preview"></div>
+
+    <div class="controls">
+        <div class="control-group">
+            <label>Gradient Type</label>
+            <select id="gradientType" onchange="renderInputs()">
+                <option value="linear">Linear</option>
+                <option value="radial">Radial</option>
+            </select>
+        </div>
+        <div class="control-group" id="angleContainer">
+            <label>Angle: <span id="angleVal">90</span>°</label>
+            <input type="range" id="angle" min="0" max="360" value="90" oninput="updateGradient()">
+        </div>
+        <label>Colors</label>
+        <div id="colorsContainer"></div>
+        <div class="btn-group">
+            <button class="btn-add" onclick="addColor()">+ Add Color</button>
+            <button class="btn-rand" onclick="randomizeAll()">Randomize</button>
+        </div>
+    </div>
+
+    <div class="output-area">
+        <code id="cssCode"></code>
+        <div class="btn-group">
+            <button class="btn-copy" onclick="copyCode()">Copy CSS</button>
+            <button class="btn-svg" onclick="exportSVG()">Download SVG</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
